@@ -45,6 +45,12 @@
 | `chunk_ablation3_charts.py` | رسم نمودار مقایسه‌ی روش‌های قطعه‌بندی |
 | `eval_answers.py` | گرفتن پاسخ سامانه برای هزار پرسش |
 | `eval_metrics.py` | محاسبه‌ی معیارهای کیفیت پاسخ و بازیابی |
+| `eval/claim_judge.py` | داور سنجش توهم در سطح ادعا (ماژول مشترک) |
+| `eval/claim_halluc_1000.py` | سنجش توهم، گام ۱: استخراج ادعاهای اتمی و داوری هر ادعا با gpt-4o-mini |
+| `eval/claim_verify_4o.py` | سنجش توهم، گام ۲: تایید ادعاهای بی‌پشتوانه با gpt-4o |
+| `eval/claim_roles.py` | سنجش توهم، گام ۳: حذف خطای استخراج داور و تعیین نقش ادعا (اصلی یا مکمل) |
+| `eval/halluc_review_sheet.py` | سنجش توهم، گام ۴: ساخت برگه‌ی اکسل بررسی کارشناس |
+| `eval/halluc_funnel.py` | سنجش توهم: محاسبه‌ی نرخ‌های نهایی از روی برگه‌ی پرشده‌ی کارشناس |
 | `build_noctx_e5.py` | ساخت پایگاه بدون «بازیابی زمینه‌ای» برای آزمون حذفی |
 | `ablation_eval.py` | آزمون حذفی روی ۲۰۰ پرسش عادی و چندگامی |
 | `eval/ablation300_test.py` | آزمون حذفی روی ۱۰۰ پرسش تجمیعی |
@@ -53,7 +59,6 @@
 | `llama_default_baseline.py` | مقایسه با پیکربندی پیش‌فرض کتابخانه‌ی LlamaIndex |
 | `eval/timing300.py` | اندازه‌گیری زمان پاسخ خود سامانه |
 | `eval/web_e2e_1000.py` | اندازه‌گیری زمان پاسخ از طریق وب‌اپ |
-| `eval/expert_loop_test.py` | آزمون حلقه‌ی کارشناس، پیش و پس از ورود پاسخ کارشناس |
 | `calibrate_e5_thresholds.py` | تعیین آستانه‌ی تشخیص پرسش‌های تکراری |
 | `fig_chunk_example.py` | رسم شکل ۲-۲ (مقایسه‌ی دو روش قطعه‌بندی) |
 
@@ -91,12 +96,12 @@ python gen_agg_questions_docs.py
 | مقایسه‌ی سه مدل تعبیه (جدول ۵-۲ و شکل ۵-۲) | `embedding_compare.py` (پس از `k_study.py`؛ ابتدا ورودی‌ها را با دستورهای زیر آماده کنید) |
 | مقایسه‌ی هشت روش قطعه‌بندی (جدول ۵-۳ و شکل ۵-۳) | `chunk_extract_md.py` ← `chunk_ablation2.py` ← `chunk_ablation3.py` ← `chunk_ablation3_charts.py` |
 | کیفیت پاسخ روی هزار پرسش (جدول ۵-۴) | `eval_answers.py` ← `eval_metrics.py` |
+| توهم در سطح ادعا و بررسی کارشناس (جدول ۵-۴، دو ردیف آخر پیش از زمان پاسخ) | `eval\claim_halluc_1000.py` ← `eval\claim_verify_4o.py` ← `eval\claim_roles.py` ← `eval\halluc_review_sheet.py` ← (پر کردن ستون «نظر کارشناس» در `eval1000\halluc_review.xlsx`) ← `eval\halluc_funnel.py` |
 | آزمون حذفی (جدول ۵-۵) | `build_noctx_e5.py` ← `ablation_eval.py` ← `eval\ablation300_test.py` ← `eval\ablation300_final.py` |
 | هزینه (جدول ۵-۶) | `cost_table.py` (پس از `eval_answers.py` و `chunk_extract_md.py`) |
 | مقایسه با LlamaIndex | `llama_default_baseline.py` |
 | زمان پاسخ سامانه | `eval\timing300.py` |
 | زمان پاسخ از طریق وب | ابتدا وب‌اپ را اجرا کنید، سپس `eval\web_e2e_1000.py` |
-| حلقه‌ی کارشناس | `eval\expert_loop_test.py` (پس از اینکه کارشناس به چند پرسش بی‌پاسخ جواب داد) |
 | آستانه‌ی تشخیص پرسش تکراری (شکل ۴-۵) | `calibrate_e5_thresholds.py` |
 | شکل ۲-۲ | `fig_chunk_example.py` |
 
