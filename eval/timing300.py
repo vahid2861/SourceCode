@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, sys, json, time, random, statistics
 sys.stdout.reconfigure(encoding="utf-8")
-os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["TRANSFORMERS_OFFLINE"] = "1"; os.environ["NO_PROXY"] = "*"
-for k in ("HTTP_PROXY", "HTTPS_PROXY"): os.environ.pop(k, None)
+os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["TRANSFORMERS_OFFLINE"] = "1"
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(BASE); sys.path.insert(0, BASE)
 from concurrent.futures import ThreadPoolExecutor
 import dotenv; dotenv.load_dotenv(os.path.join(BASE, ".env"))

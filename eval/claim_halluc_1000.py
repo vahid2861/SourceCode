@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 import argparse, json, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
-os.environ["NO_PROXY"] = "*"
-for k in ("HTTP_PROXY", "HTTPS_PROXY"): os.environ.pop(k, None)
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(BASE)
 sys.path.insert(0, BASE); sys.path.insert(0, os.path.join(BASE, "eval"))
 import dotenv; dotenv.load_dotenv(os.path.join(BASE, ".env"))

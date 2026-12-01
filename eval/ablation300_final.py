@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
-os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["NO_PROXY"] = "*"
+os.environ["HF_HUB_OFFLINE"] = "1"
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(BASE); sys.path.insert(0, BASE)
 import numpy as np
 import config, embed_factory

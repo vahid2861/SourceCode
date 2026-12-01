@@ -12,8 +12,7 @@ of the answer against the expert's answer (same judge as table 5-5).
 Output: eval1000/expert_loop_results.json (+ _recs.json). Does not modify the knowledge base."""
 import json, os, sys, time
 sys.stdout.reconfigure(encoding="utf-8")
-os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["TRANSFORMERS_OFFLINE"] = "1"; os.environ["NO_PROXY"] = "*"
-for k in ("HTTP_PROXY", "HTTPS_PROXY"): os.environ.pop(k, None)
+os.environ["HF_HUB_OFFLINE"] = "1"; os.environ["TRANSFORMERS_OFFLINE"] = "1"
 BASE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root; os.chdir(BASE); sys.path.insert(0, BASE)
 import numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor

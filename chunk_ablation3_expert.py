@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Table 5-3: chunk_ablation3.py with the expert-answer entries given to every method (fair comparison).
+# Table 5-3: eight chunking methods on 300 questions (k=5); the expert-answer entries are given to every method (fair comparison).
 import csv
 import json
 import os
@@ -143,4 +143,4 @@ with open(os.path.join(OUT, "chunk_ablation3_expert_table.csv"), "w", newline=""
     w.writerow(["metric"] + ORDER)
     for m in ["src_hit", "cov_max", "cov_mean", "n_chunks", "mean_chars", "n_ctx", "ctx_chars"]:
         w.writerow([m] + ["%.4f" % summary[c]["overall"][m] for c in ORDER])
-print("\n✓ chunk_ablation3_results.json + chunk_ablation3_table.csv", flush=True)
+print("\n✓ chunk_ablation3_expert_results.json + chunk_ablation3_expert_table.csv", flush=True)
