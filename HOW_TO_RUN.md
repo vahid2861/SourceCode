@@ -24,7 +24,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('int
 copy .env.example .env
 ```
 
-کلید را جلوی `OPENAI_API_KEY=` در فایل `.env` بنویسید.
+کلید را جلوی `OPENAI_API_KEY=` در فایل `.env` بنویسید. اگر داده‌های پژوهش را دارید، فایل `.env` در آن وجود دارد و این قدم لازم نیست.
 
 ## ۴. ساخت پایگاه دانش
 
