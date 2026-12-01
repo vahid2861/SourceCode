@@ -23,6 +23,7 @@
 | ۱۰ | پرسش‌های واقعی (۵-۴-۶) | `eval\real_questions_run.py` ← `eval\real_questions_grade.py` | پاسخ به ۸۶ از ۱۰۲؛ ۹۳٪ درست و کامل |
 | ۱۱ | هزینه و زمان (جدول‌های ۵-۶ و ۵-۷) | `cost_table.py`؛ زمان وب: `eval\web_e2e_1000.py` (وب‌اپ در حال اجرا) | ورود اسناد ۴٫۹۳ دلار + پیش‌پردازش قطعه‌ها ۰٫۱۳ = ۵٫۰۶ دلار (**)؛ هزار پرسش ۰٫۲۹ دلار؛ وب: ۲ و ۲٫۹ ثانیه |
 | ۱۲ | لایه‌ی EKEL (۵-۶-۳) | `eval\ekel\expert_loop_test.py`، `expert_newq_test.py`، `link_rule.py`، `expiry_test.py`، `conflict_test.py` | ۹۳٪ پرسش‌های ارجاعی پاسخ درست؛ ۳۰ از ۳۰ تعارض شناسایی‌شده |
+| ۱۳ | شکل ۲-۲ (مقایسه‌ی دو روش قطعه‌بندی) | `fig_chunk_example.py` | — |
 
 (*) پیش از قدم ۵ (با داده‌های پژوهش لازم نیست؛ پوشه‌ی `emb_bench\data` در داده‌ها وجود دارد):
 
@@ -32,11 +33,11 @@ copy eval_set.json emb_bench\data\
 python -c "import json, chromadb, config; d = chromadb.PersistentClient(path=config.PERSIST_DIR).get_collection(config.COLLECTION_NAME).get(include=['documents'])['documents']; json.dump(d, open(r'emb_bench\data\chunks.json', 'w', encoding='utf-8'), ensure_ascii=False)"
 ```
 
-**قدم ۶:** در جدول ۵-۳ پاسخ‌های تاییدشده‌ی کارشناس به پایگاه همه‌ی روش‌ها افزوده شده است تا مقایسه منصفانه باشد (`chunk_ablation3_expert.py` و `llama_expert.py`، ردیف `with_expert`).
-
 (**) ردیف «پیش‌پردازش قطعه‌ها»ی جدول ۵-۶ با `cost_table.py` محاسبه نمی‌شود و مقدار آن در `thesis_results\5-6_cost\cost_prep.json` آمده است.
 
 (***) مدل Jina با نسخه‌ی کتابخانه‌های `requirements.txt` اجرا نمی‌شود و به محیطی جداگانه با `transformers==4.49.0` و `einops` نیاز دارد. عدد OpenAI به نسخه‌ی روز مدل ابری وابسته است.
+
+**قدم ۶:** در جدول ۵-۳ پاسخ‌های تاییدشده‌ی کارشناس به پایگاه همه‌ی روش‌ها افزوده شده است تا مقایسه منصفانه باشد (`chunk_ablation3_expert.py` و `llama_expert.py`، ردیف `with_expert`).
 
 **قدم ۸:** گام داوری کارشناس انسانی است و با کد تکرار نمی‌شود؛ نتیجه‌ی نهایی آن در `thesis_results\5-4_hallucination` آمده است.
 

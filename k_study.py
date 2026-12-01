@@ -154,7 +154,7 @@ def run_sweep():
     return ks, results
 
 _BNAZANIN_TTF = r"C:\Windows\Fonts\SNAZANIN.TTF"
-NAVY = "#1F3A5F"          # رنگ واحد همهٔ نمودارها (سرمه‌ای)
+NAVY = "#1F3A5F"          # رنگ واحد همه‌ی نمودارها (سرمه‌ای)
 
 def _fa_prop(size=13, weight="normal"):
     from matplotlib.font_manager import FontProperties
@@ -178,7 +178,6 @@ def plot(ks, results):
     matplotlib.rcParams["font.family"] = "DejaVu Sans"   # لاتین برای k و اعداد
     matplotlib.rcParams["axes.unicode_minus"] = False
     import matplotlib.pyplot as plt
-    import numpy as np
     os.makedirs(OUT_DIR, exist_ok=True)
 
     fig, axes = plt.subplots(2, 3, figsize=(16, 10.5))
@@ -222,7 +221,7 @@ def plot(ks, results):
     p2 = os.path.join(OUT_DIR, "k_study_trends.png")
     fig2.savefig(p2, dpi=160, bbox_inches="tight"); plt.close(fig2)
 
-    # ۳) نمودار خطی تک‌متغیرهٔ زمان بازیابی (سرمه‌ای)
+    # ۳) نمودار خطی تک‌متغیره‌ی زمان بازیابی (سرمه‌ای)
     fig3, ax3 = plt.subplots(figsize=(9, 5.2))
     ax3.plot(ks, results["Latency(ms)"], linestyle="-", marker="o", linewidth=2.2,
              color=NAVY, markerfacecolor="white", markeredgecolor=NAVY, markersize=7)

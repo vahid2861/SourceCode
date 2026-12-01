@@ -45,7 +45,7 @@ pvecs = [vec(p) if p else None for p in paras]
 
 # مثبت‌ها: orig ↔ para
 pos = [cos(qvecs[i], pvecs[i]) for i in range(len(sample)) if pvecs[i] is not None]
-# منفی‌ها: همهٔ جفت‌های origها (متفاوت)
+# منفی‌ها: همه‌ی جفت‌های origها (متفاوت)
 neg = [cos(qvecs[i], qvecs[j]) for i in range(len(sample)) for j in range(i + 1, len(sample))]
 
 pos, neg = np.array(pos), np.array(neg)
@@ -55,22 +55,15 @@ print(f"  n={len(pos)} min={pos.min():.3f} p5={pct(pos,5):.3f} p25={pct(pos,25):
 print("--- منفی‌ها (سؤالِ متفاوت) ---")
 print(f"  n={len(neg)} median={pct(neg,50):.3f} p95={pct(neg,95):.3f} p99={pct(neg,99):.3f} max={neg.max():.3f}")
 
-dup = max(pct(neg, 97), min(pct(neg, 97), pct(pos, 10)))
 dup = round(pct(neg, 97) + (pct(pos, 10) - pct(neg, 97)) * 0.3, 3) if pct(pos, 10) > pct(neg, 97) else round(pct(neg, 97), 3)
-amatch = round(min(max(neg.max() + 0.005, pct(neg, 99)), pct(pos, 50)), 3)
-if amatch <= dup:
-    amatch = round(dup + 0.03, 3)
 
-# نرخ بازیافت با این آستانه‌ها
+# نرخ بازیافت و ادغام اشتباه با این آستانه
 dup_recall = float((pos >= dup).mean())
-am_recall = float((pos >= amatch).mean())
 dup_fp = float((neg >= dup).mean())
-am_fp = float((neg >= amatch).mean())
-print("\n=== پیشنهادِ آستانه‌ها (e5) ===")
+print("\n=== آستانه‌ی حذف تکراری (e5) ===")
 print(f"  DUP_THRESHOLD         = {dup}   (پارافریز-recall={dup_recall:.0%}, false-merge={dup_fp:.1%})")
-print(f"  ANSWER_MATCH_THRESHOLD= {amatch}   (پارافریز-recall={am_recall:.0%}, false-answer={am_fp:.1%})")
 
-json.dump({"DUP_THRESHOLD": dup, "ANSWER_MATCH_THRESHOLD": amatch,
+json.dump({"DUP_THRESHOLD": dup,
            "pos_stats": {"min": float(pos.min()), "p25": pct(pos,25), "median": pct(pos,50)},
            "neg_stats": {"median": pct(neg,50), "p95": pct(neg,95), "p99": pct(neg,99), "max": float(neg.max())}},
           open("e5_threshold_calib.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

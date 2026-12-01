@@ -67,7 +67,7 @@ p1 = os.path.join(OUT, "chunk_ablation3_quality_expert.png")
 fig.savefig(p1, dpi=200, bbox_inches="tight", facecolor="white")
 plt.close(fig)
 
-# ── شکل کمکی: بده‌بستان «اندازهٔ زمینه» در برابر «نرخ اصابت سند» ──
+# ── شکل کمکی: بده‌بستان «اندازه‌ی زمینه» در برابر «نرخ اصابت سند» ──
 fig2, ax2 = plt.subplots(figsize=(9.5, 6))
 ctx = [S[c]["overall"]["n_ctx"] * S[c]["overall"]["ctx_chars"] for c in CFGS]
 hit = [S[c]["overall"]["src_hit"] for c in CFGS]

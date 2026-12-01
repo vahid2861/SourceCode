@@ -152,7 +152,7 @@ def _split_section(head, body, max_chars, min_chars):
     flush_tbl()
     flush_buf()
 
-    # قطعه‌های خیلی کوتاه را با بعدی ادغام کن تا زمینهٔ بی‌معنا نسازیم
+    # قطعه‌های خیلی کوتاه را با بعدی ادغام کن تا زمینه‌ی بی‌معنا نسازیم
     merged = []
     for c in out:
         if merged and len(merged[-1]) < min_chars:
@@ -168,8 +168,8 @@ def split_struct(text, max_chars=700, min_chars=120):
     return res
 
 # ─────────────────── تازه ۲: والد-فرزند ───────────────────
-PARENT_MAX = 2500      # سقف اندازهٔ والد
-CHILD_CHARS = 250      # اندازهٔ فرزند نمایه‌شده
+PARENT_MAX = 2500      # سقف اندازه‌ی والد
+CHILD_CHARS = 250      # اندازه‌ی فرزند نمایه‌شده
 
 def build_parent_child(md):
     parents, children = [], []

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, sys, json, re, random, math
+import os, sys, json, re, random
 sys.stdout.reconfigure(encoding="utf-8")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")

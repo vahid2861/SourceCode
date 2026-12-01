@@ -4,7 +4,7 @@ import config
 
 try:
     from langchain_core.embeddings import Embeddings as _BaseEmbeddings
-except Exception:  # نسخهٔ قدیمی‌تر
+except Exception:  # نسخه‌ی قدیمی‌تر
     from langchain.embeddings.base import Embeddings as _BaseEmbeddings
 
 def _load_st(model_name):

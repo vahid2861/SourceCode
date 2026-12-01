@@ -26,9 +26,9 @@ for d, s in items:
     by_src[s].append(d)
 print(f"usable chunks: {len(items)} | sources: {len(by_src)}")
 
-# نمونهٔ تک‌پرشی: chunkهای یکتا
+# نمونه‌ی تک‌پرشی: chunkهای یکتا
 single_pick = random.sample(items, min(N_SINGLE, len(items)))
-# نمونهٔ چندپرشی: جفت chunk از یک سند
+# نمونه‌ی چندپرشی: جفت chunk از یک سند
 multi_pick = []
 srcs_multi = [s for s, lst in by_src.items() if len(lst) >= 2]
 for _ in range(N_MULTI):

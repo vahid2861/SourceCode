@@ -62,7 +62,7 @@ for name in ORDER:
     xm = [dict(Ma[i] or {}, pid=-1000 - j) for j, i in enumerate(XI)]   # unique pid so parent dedup keeps them
     STORE[name] = (np.vstack([E, Ea[XI]]), list(D) + [Da[i] for i in XI], list(M) + xm)
 
-# ─── مجموعهٔ ارزیابی: ۳۰۰ پرسش متوازن از مجموعه‌ی هزارتایی ───
+# ─── مجموعه‌ی ارزیابی: ۳۰۰ پرسش متوازن از مجموعه‌ی هزارتایی ───
 data = json.load(open(os.path.join(config.BASE_DIR, "eval1000", "eval1000.json"), encoding="utf-8"))
 singles = [d for d in data if d["type"] == "عادی"]
 multis = [d for d in data if d["type"] == "چندپرشی"]
@@ -90,7 +90,7 @@ def evaluate(name):
             texts = [D[i] for i in top]
             srcs = [_norm_src((M[i] or {}).get("source", "")) for i in top]
         else:
-            top = topk_exact(sims, K)          # همان بودجهٔ k فرزند
+            top = topk_exact(sims, K)          # همان بودجه‌ی k فرزند
             texts, srcs, seen = [], [], set()
             for i in top:
                 m = M[i] or {}

@@ -66,12 +66,10 @@ def _cosine(a, b) -> float:
     denom = np.linalg.norm(a) * np.linalg.norm(b)
     return float(a @ b / denom) if denom else 0.0
 
-def _best_match(qvec, df, cache, statuses, embed_fn, require_answer=False):
+def _best_match(qvec, df, cache, statuses, embed_fn):
     best_score, best_row, changed = 0.0, None, False
     subset = df[df["وضعیت"].isin(statuses)]
     for _, row in subset.iterrows():
-        if require_answer and not str(row["پاسخ"]).strip():
-            continue
         rid = str(row["ردیف"])
         vec = cache.get(rid)
         if vec is None:                       # اگر در کش نبود، یک‌بار embed و کش می‌کنیم

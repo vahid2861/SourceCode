@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-import os
 import re
 import unicodedata
 
@@ -37,9 +36,9 @@ _EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 # کلماتی که در انتهای خط با خط‌تیره شکسته شده‌اند: «کلمـ-\nه» → «کلمـه»
 _HYPHEN_BREAK_RE = re.compile(r"(\S)[-‐]\s*\n\s*(\S)")
 
-# نیم‌فاصلهٔ پیشوندها: «می / نمی» چسبیده به فعل بعدی
+# نیم‌فاصله‌ی پیشوندها: «می / نمی» چسبیده به فعل بعدی
 _PREFIX_MI_RE = re.compile(r"(?<![ء-ی])(ن?می)\s+(?=[ء-ی])")
-# نیم‌فاصلهٔ پسوندهای پرکاربرد پس از حرف
+# نیم‌فاصله‌ی پسوندهای پرکاربرد پس از حرف
 _SUFFIX_RE = re.compile(
     r"([ء-ی])\s+(های|هایی|ها|تری?ن|ترین|تر|ام|ات|اش|مان|تان|شان)"
     r"(?=[\s،؛۔\.\!\?\)\]]|$)"
@@ -194,7 +193,7 @@ def preprocess_docs(docs) -> PrepStats:
         if use_llm:
             clean, heading, kws = _llm_enhance(clean, stats)
         d.page_content = clean
-        # غنی‌سازی متادیتا (فیلدهای سادهٔ سازگار با Chroma)
+        # غنی‌سازی متادیتا (فیلدهای ساده‌ی سازگار با Chroma)
         try:
             if urls:
                 d.metadata["urls"] = " ".join(urls[:10])
