@@ -30,6 +30,7 @@ def sync_excel_to_sql() -> int:
                 "status": str(r["وضعیت"]).strip() or Question.STATUS_WAITING,
                 "answer": str(r["پاسخ"]).strip(),
                 "responder": str(r["پاسخ‌دهنده"]).strip(),
+                "conflict_note": str(r.get("توضیح تعارض", "")).strip(),
             },
         )
         count += 1

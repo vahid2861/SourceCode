@@ -132,11 +132,20 @@ def agg(subset):
     out["n"] = len(subset)
     return out
 
+def agg_answered(subset):
+    out = agg([x for x in subset if not x["fallback"]])
+    out["fallback"] = float(np.mean([x["fallback"] for x in subset])) if subset else 0.0
+    out["n_all"] = len(subset)
+    return out
+
 summary = {
     "overall": agg(recs),
     "عادی": agg([x for x in recs if x["type"] == "عادی"]),
     "چندپرشی": agg([x for x in recs if x["type"] == "چندپرشی"]),
     "latency_p95": float(np.percentile([x["latency_ms"] for x in recs], 95)),
+    "answered": {"overall": agg_answered(recs),
+                 "عادی": agg_answered([x for x in recs if x["type"] == "عادی"]),
+                 "چندپرشی": agg_answered([x for x in recs if x["type"] == "چندپرشی"])},
 }
 json.dump({"summary": summary, "per_question": recs},
           open(os.path.join(OUT_DIR, "eval1000_metrics.json"), "w", encoding="utf-8"),
@@ -155,4 +164,7 @@ print("\n=== خلاصه (overall) ===")
 for m in METS:
     print(f"  {m:15s} {summary['overall'][m]:.3f}")
 print(f"  latency_p95     {summary['latency_p95']:.0f}ms")
+print("\n=== جدول ۵-۴ (معیارهای کیفیت روی پاسخ‌های ارائه‌شده؛ نرخ پاسخ جایگزین روی همه‌ی پرسش‌ها) ===")
+for m in METS:
+    print(f"  {m:15s} " + "  ".join(f"{summary['answered'][g][m]:.3f}" for g in ("overall", "عادی", "چندپرشی")))
 print("\n✓ eval1000_metrics.json + eval1000_metrics.csv")

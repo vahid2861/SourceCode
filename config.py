@@ -8,15 +8,16 @@ COLLECTION_NAME = "RAG_VDB"
 EMBED_MODEL = "text-embedding-3-large"   # مدل OpenAI (خط پایه/فالبک)
 
 EMBED_BACKEND = "e5"
-# پوشه‌ی محلی مدل e5 (روی سیستم دیگر، این مسیر را به محل دانلود مدل تغییر دهید)
-EMBED_MODEL_E5 = r"E:\python\models\e5-large"
+# پوشه‌ی محلی مدل e5؛ با متغیر محیطی EMBED_MODEL_E5 هم می‌توان آن را تعیین کرد
+EMBED_MODEL_E5 = os.environ.get("EMBED_MODEL_E5") or os.path.join(BASE_DIR, "models", "e5-large")
 
 EXCEL_PATH = os.path.join(BASE_DIR, "unanswered_questions.xlsx")
 SHEET_NAME = "questions"
 EMB_CACHE_PATH = os.path.join(BASE_DIR, "unanswered_emb.pkl")
 
 # ستون‌های اکسل (به همین ترتیب)
-COLUMNS = ["ردیف", "سوال", "موضوع", "تاریخ ثبت سوال", "وضعیت", "پاسخ", "پاسخ‌دهنده", "اسناد مرتبط"]
+COLUMNS = ["ردیف", "سوال", "موضوع", "تاریخ ثبت سوال", "وضعیت", "پاسخ", "پاسخ‌دهنده", "اسناد مرتبط",
+           "توضیح تعارض"]
 
 # حالت‌های وضعیت
 STATUS_WAITING = "در انتظار پاسخ"
@@ -24,12 +25,24 @@ STATUS_ANSWERED = "پاسخ داده شده"
 STATUS_INGESTED = "وارد پایگاه داده شد"
 STATUS_IRRELEVANT = "نامرتبط"   # سؤال خارج از حوزه‌ی سازمان؛ پیگیری نمی‌شود
 STATUS_STALE = "نیازمند بازبینی"
+STATUS_CONFLICT = "تعارض با منابع"  # پاسخ با سند رسمی یا پاسخ قبلی کارشناس تعارض دارد
 
 # همه‌ی وضعیت‌ها (برای منوی کشویی ستون «وضعیت» در اکسل)
-ALL_STATUSES = [STATUS_WAITING, STATUS_ANSWERED, STATUS_INGESTED, STATUS_IRRELEVANT, STATUS_STALE]
+ALL_STATUSES = [STATUS_WAITING, STATUS_ANSWERED, STATUS_INGESTED, STATUS_IRRELEVANT, STATUS_STALE,
+                STATUS_CONFLICT]
+
+# نگهبان تعارض (kb_agent.check_conflict): پاسخ کارشناس پیش از ورود با اسناد و پاسخ‌های قبلی مقایسه می‌شود
+CONFLICT_CHECK_ENABLED = True
+CONFLICT_MODEL = "gpt-4o-mini"
+CONFLICT_DOC_K = 5        # تعداد قطعه‌ی سند رسمی به‌عنوان شاهد
+CONFLICT_EXPERT_K = 3     # تعداد پاسخ قبلی کارشناس به‌عنوان شاهد
 
 # شباهت بالاتر از این = سؤال تکراری (روی e5 کالیبره شد)
 DUP_THRESHOLD = 0.905
+
+# حاشیه‌ی وابستگی پاسخ کارشناس به سند (انقضای خودکار، kb_agent._related_sources)
+# کالیبره روی ۱۴۰ پاسخ و اعتبارسنجی روی ۱۴۰ پاسخ جدا (eval/expiry): recall ۱۰۰٪، دقت علامت‌گذاری ۰٫۷۳
+LINK_MARGIN = 0.035
 
 # تعداد chunk بازیابی‌شده؛ از آزمایش k روی ۳۰۰ سؤال
 RETRIEVER_K = 5

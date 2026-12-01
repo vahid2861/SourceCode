@@ -123,7 +123,7 @@ MODELS = [
     {"name": "openai-3-large", "kind": "openai", "model": "text-embedding-3-large"},
     {"name": "e5-large", "kind": "st", "hf": "intfloat/multilingual-e5-large",
      "q_prefix": "query: ", "d_prefix": "passage: "},
-    {"name": "jina-v3", "kind": "st", "hf": r"E:\python\emb_bench\jina_model", "task": True, "trust": True},
+    {"name": "jina-v3", "kind": "st", "hf": os.environ.get("JINA_MODEL") or os.path.join(BASE, "models", "jina-v3"), "task": True, "trust": True},
 ]
 
 RUNNERS = {"st": run_st, "openai": run_openai}

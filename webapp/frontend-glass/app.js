@@ -525,10 +525,10 @@ function enterChat() {
 }
 
 // --- نمای پنل پرسنل ---
-const STATUSES = ["همه", "در انتظار پاسخ", "نیازمند بازبینی", "پاسخ داده شده", "وارد پایگاه داده شد", "نامرتبط"];
+const STATUSES = ["همه", "در انتظار پاسخ", "نیازمند بازبینی", "تعارض با منابع", "پاسخ داده شده", "وارد پایگاه داده شد", "نامرتبط"];
 
 function statusChipStyle(s) {
-  if (s === "در انتظار پاسخ" || s === "نیازمند بازبینی")
+  if (s === "در انتظار پاسخ" || s === "نیازمند بازبینی" || s === "تعارض با منابع")
     return "color:var(--marker);border-color:var(--marker);background:var(--marker-soft)";
   if (s === "وارد پایگاه داده شد")
     return "color:var(--accent);border-color:var(--accent);background:var(--accent-soft)";
@@ -594,6 +594,7 @@ function recordCard(q) {
   const pending = q.status === "در انتظار پاسخ";
   // پاسخ «نیازمند بازبینی»: سند مرتبطش تغییر کرده؛ کارشناس همان پاسخ را تایید یا اصلاح می‌کند
   const stale = q.status === "نیازمند بازبینی";
+  const conflict = q.status === "تعارض با منابع";
   return `
     <article class="record glass">
       <div class="record-top">
@@ -623,6 +624,14 @@ function recordCard(q) {
             <button class="btn" type="submit">${icon("check")}&nbsp; تایید و ثبت دوباره</button>
           </div>
         </form>` : ""}
+      ${conflict ? `
+        <form class="answer-form" data-answer="${q.row_id}">
+          <p class="empty-note" style="margin:0 0 6px">این پاسخ با منابع موجود تعارض دارد و وارد پایگاه دانش نشد${q.conflict_note ? ": " + esc(q.conflict_note) : ""}. پاسخ را اصلاح کنید، یا اگر از درستی آن مطمئن هستید، همان پاسخ را دوباره تایید کنید.</p>
+          <textarea required>${esc(q.answer || "")}</textarea>
+          <div class="row">
+            <button class="btn" type="submit">${icon("check")}&nbsp; ثبت دوباره</button>
+          </div>
+        </form>` : ""}
     </article>`;
 }
 
@@ -632,10 +641,12 @@ async function submitAnswer(rowId, textarea, btn) {
   btn.disabled = true;
   btn.innerHTML = `${icon("refresh", "spin")}&nbsp; در حال ثبت…`;
   try {
-    await api(`/api/qa/questions/${rowId}/answer/`, {
+    const res = await api(`/api/qa/questions/${rowId}/answer/`, {
       method: "POST",
       body: JSON.stringify({ answer: text }),
     });
+    if (res && res.status === "تعارض با منابع")
+      alert("این پاسخ با منابع موجود تعارض دارد و وارد پایگاه دانش نشد" + (res.conflict_note ? ":\n" + res.conflict_note : ".") + "\nدر فیلتر «تعارض با منابع» می‌توانید آن را اصلاح یا دوباره تایید کنید.");
     loadQuestions();
   } catch (err) {
     alert("خطا: " + err.message);

@@ -17,3 +17,14 @@ webapp/backend/db.sqlite3
 /chunk_ablation/
 /eval_set.json
 /e5_threshold_calib.json
+/models/
+/eval_real/
+/eval/results/
+
+eval/ekel/sandbox*/
+eval/ekel/*_results*.json
+eval/ekel/conflict_evidence_diag.json
+
+# EKEL test cases contain organisational data (shipped in the private data package)
+eval/ekel/conflict_cases.json
+eval/ekel/build_conflict_cases.py
