@@ -21,7 +21,8 @@ def _doc_markdown(file_path: str) -> str:
     import main
     conv = main._get_converter()
     result = conv.convert(file_path)
-    return result.document.export_to_markdown()
+    import digit_check  # تطبیق ترتیب ارقام با متن خود PDF
+    return digit_check.fix_for_pdf(result.document.export_to_markdown(), file_path)[0]
 
 _BOUNDARY_RE = re.compile(r"(?m)^(?:#{1,6}\s|\s*ماده\s+[\d۰-۹]+|\s*تبصره\b|\s*\|)")
 

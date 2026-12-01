@@ -249,32 +249,14 @@ def save_table(ks, results):
             w.writerow([k] + [f"{results[m][i]:.4f}" for m in METRICS])
     return path
 
-def _mock():
-    import numpy as np
-    ks = list(range(K_MIN, K_MAX + 1))
-    x = np.array(ks, dtype=float)
-    results = {
-        "Hit@k":       list(np.clip(0.55 + 0.35 * (1 - np.exp(-(x - 2) / 5)), 0, 1)),
-        "MRR@k":       list(np.clip(0.62 + 0.06 * (1 - np.exp(-(x - 2) / 4)), 0, 1)),
-        "nDCG@k":      list(np.clip(0.60 + 0.20 * (1 - np.exp(-(x - 2) / 5)), 0, 1)),
-        "Precision@k": list(np.clip(0.82 - 0.030 * (x - 3), 0, 1)),
-        "ContextRel":  list(np.clip(0.78 - 0.018 * (x - 3), 0, 1)),
-        "Latency(ms)": list(120 + 8 * (x - 3) + np.linspace(0, 10, len(x))),
-    }
-    return ks, results
-
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mock", action="store_true", help="تستِ نمودارها با دادهٔ ساختگی")
     ap.add_argument("--build-eval", action="store_true", help="فقط ساختِ مجموعهٔ ارزیابی")
     args = ap.parse_args()
 
     if args.build_eval:
         build_eval_set(); sys.exit(0)
-    if args.mock:
-        ks, results = _mock()
-    else:
-        ks, results = run_sweep()
+    ks, results = run_sweep()
 
     csvp = save_table(ks, results)
     pngs = plot(ks, results)

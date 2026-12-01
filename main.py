@@ -148,6 +148,16 @@ def ingest_file(file_path: str, source: str) -> int:
     docs = _load_chunks(file_path)
     if not docs:
         return 0
+    # تطبیق ترتیب ارقام با متن خود PDF (ارقامی که در استخراج متن راست‌به‌چپ برعکس شده‌اند اصلاح می‌شوند)
+    try:
+        import digit_check
+        n_fixed = 0
+        for d in docs:
+            d.page_content, n = digit_check.fix_for_pdf(d.page_content, file_path); n_fixed += n
+        if n_fixed:
+            print(f"   ✓ ترتیب ارقام {n_fixed} عدد با متن PDF تطبیق داده شد.")
+    except Exception as e:
+        print(f"  هشدار: تطبیق ارقام ناموفق بود: {type(e).__name__}: {e}")
     if getattr(config, "PREP_ENABLED", True):
         try:
             import prep_agent
